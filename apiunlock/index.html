@@ -8,91 +8,228 @@
     * { box-sizing: border-box; margin: 0; font-family: system-ui, 'Segoe UI', Roboto, sans-serif; }
     body {
         background: linear-gradient(145deg, #f8f9ff 0%, #eef1fa 100%);
-        min-height: 100vh; display: flex; justify-content: center; align-items: center;
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
         padding: 16px;
     }
     .card {
-        background: rgba(255,255,255,0.9); backdrop-filter: blur(8px);
-        width: 100%; max-width: 700px; border-radius: 32px;
-        box-shadow: 0 20px 40px -12px rgba(0,20,50,0.25), 0 8px 24px -8px rgba(0,0,0,0.1);
-        padding: 28px 24px 32px; border: 1px solid rgba(255,255,255,0.6);
+        background: rgba(255, 255, 255, 0.9);
+        backdrop-filter: blur(8px);
+        width: 100%;
+        max-width: 700px;
+        border-radius: 32px;
+        box-shadow: 0 20px 40px -12px rgba(0, 20, 50, 0.25), 0 8px 24px -8px rgba(0, 0, 0, 0.1);
+        padding: 28px 24px 32px;
+        border: 1px solid rgba(255, 255, 255, 0.6);
+        transition: all 0.2s;
     }
-    h1 { font-size: 1.9rem; font-weight: 700; color: #0b1e3a; text-align: center; margin-bottom: 8px; }
+    h1 {
+        font-size: 1.9rem;
+        font-weight: 700;
+        color: #0b1e3a;
+        text-align: center;
+        letter-spacing: -0.02em;
+        margin-bottom: 8px;
+    }
     .subhead {
-        text-align: center; color: #4a5b7a; margin-bottom: 24px;
-        font-size: 1rem; border-bottom: 1px solid #dfe5f0; padding-bottom: 18px;
+        text-align: center;
+        color: #4a5b7a;
+        margin-bottom: 24px;
+        font-size: 1rem;
+        border-bottom: 1px solid #dfe5f0;
+        padding-bottom: 18px;
     }
     .step {
-        background: #ffffffd9; border-radius: 20px; padding: 20px 20px 22px;
-        margin-bottom: 24px; border: 1px solid #e9edf5;
-        box-shadow: 0 6px 14px -6px rgba(0,0,0,0.08);
+        background: #ffffffd9;
+        border-radius: 20px;
+        padding: 20px 20px 22px;
+        margin-bottom: 24px;
+        border: 1px solid #e9edf5;
+        box-shadow: 0 6px 14px -6px rgba(0, 0, 0, 0.08);
+        transition: 0.2s;
     }
-    .step-header { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+    .step-header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 16px;
+    }
     .step-number {
-        background: #1a3a6e; color: white; width: 32px; height: 32px;
-        border-radius: 40px; display: flex; align-items: center; justify-content: center;
-        font-weight: 700; font-size: 1rem; box-shadow: 0 6px 10px -4px #1a3a6e60;
+        background: #1a3a6e;
+        color: white;
+        width: 32px;
+        height: 32px;
+        border-radius: 40px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 700;
+        font-size: 1rem;
+        box-shadow: 0 6px 10px -4px #1a3a6e60;
+        flex-shrink: 0;
     }
-    .step-title { font-weight: 650; font-size: 1.2rem; color: #0b1e3a; }
-    .step-desc { color: #2e3f5e; font-size: 0.95rem; margin-bottom: 16px; line-height: 1.5; padding-left: 6px; }
+    .step-title {
+        font-weight: 650;
+        font-size: 1.2rem;
+        color: #0b1e3a;
+    }
+    .step-desc {
+        color: #2e3f5e;
+        font-size: 0.95rem;
+        margin-bottom: 16px;
+        line-height: 1.5;
+        padding-left: 6px;
+    }
     .btn {
-        background: #1a3a6e; border: none; color: white; padding: 14px 22px;
-        font-weight: 600; font-size: 1rem; border-radius: 60px; width: 100%;
-        display: flex; align-items: center; justify-content: center; gap: 10px;
-        cursor: pointer; transition: all 0.2s; box-shadow: 0 8px 18px -6px #1a3a6e80;
-        border: 1px solid #ffffff30; text-decoration: none;
+        background: #1a3a6e;
+        border: none;
+        color: white;
+        padding: 14px 22px;
+        font-weight: 600;
+        font-size: 1rem;
+        border-radius: 60px;
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        cursor: pointer;
+        transition: all 0.2s;
+        box-shadow: 0 8px 18px -6px #1a3a6e80;
+        letter-spacing: 0.2px;
+        border: 1px solid #ffffff30;
+        text-decoration: none;
     }
-    .btn:hover:not(:disabled) { background: #102c54; transform: translateY(-2px); box-shadow: 0 14px 22px -8px #102c54b0; }
-    .btn:disabled { background: #b5c2d8; box-shadow: none; transform: none; cursor: not-allowed; opacity: 0.8; }
-    .btn i { font-size: 1.2rem; }
+    .btn:hover:not(:disabled) {
+        background: #102c54;
+        transform: translateY(-2px);
+        box-shadow: 0 14px 22px -8px #102c54b0;
+    }
+    .btn:disabled {
+        background: #b5c2d8;
+        box-shadow: none;
+        transform: none;
+        cursor: not-allowed;
+        opacity: 0.8;
+    }
+    .btn i { font-size: 1.2rem; line-height: 1; }
     .timer-badge {
-        background: #e3eaf6; padding: 8px 16px; border-radius: 100px;
-        font-weight: 500; font-size: 0.95rem; color: #1a3a6e;
-        display: inline-flex; align-items: center; gap: 8px; margin-top: 12px;
+        background: #e3eaf6;
+        padding: 8px 16px;
+        border-radius: 100px;
+        font-weight: 500;
+        font-size: 0.95rem;
+        color: #1a3a6e;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        margin-top: 12px;
+        transition: 0.2s;
     }
-    .timer-badge strong { font-weight: 700; font-size: 1.1rem; min-width: 2.2rem; text-align: center; }
+    .timer-badge strong {
+        font-weight: 700;
+        font-size: 1.1rem;
+        min-width: 2.2rem;
+        text-align: center;
+    }
     .iframe-wrapper {
-        position: relative; border-radius: 20px; overflow: hidden;
-        background: #000; box-shadow: 0 6px 16px rgba(0,0,0,0.2);
-        margin-top: 8px; border: 2px solid #ffffff;
+        position: relative;
+        border-radius: 20px;
+        overflow: hidden;
+        background: #000;
+        box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+        margin-top: 8px;
+        border: 2px solid #ffffff;
     }
-    .iframe-wrapper iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: none; }
+    .iframe-wrapper iframe {
+        display: block;
+        width: 100%;
+        aspect-ratio: 16 / 9;
+        border: none;
+    }
     .status-message {
-        font-size: 0.9rem; margin-top: 10px; color: #256b4b;
-        background: #e2f3e9; padding: 8px 14px; border-radius: 100px;
-        display: inline-block; font-weight: 500;
+        font-size: 0.9rem;
+        margin-top: 10px;
+        color: #256b4b;
+        background: #e2f3e9;
+        padding: 8px 14px;
+        border-radius: 100px;
+        display: inline-block;
+        font-weight: 500;
     }
     .status-message.warning { color: #9b6b1e; background: #fff2d9; }
     .status-message.success { color: #0b5e3c; background: #d5f0e3; }
-    .status-message.error { color: #a02c1a; background: #fde0dc; }
-    .final-btn { background: #d43f2b; box-shadow: 0 8px 20px -6px #d43f2b90; font-size: 1.1rem; padding: 16px 22px; }
+    .status-message.error   { color: #a02c1a; background: #fde0dc; }
+    .final-btn {
+        background: #d43f2b;
+        box-shadow: 0 8px 20px -6px #d43f2b90;
+        font-size: 1.1rem;
+        padding: 16px 22px;
+    }
     .final-btn:hover:not(:disabled) { background: #b32e1c; }
     .final-btn:disabled { background: #b5c2d8; }
     .hidden { display: none !important; }
+    .flex-center {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+    }
+    .small-note {
+        font-size: 0.85rem;
+        color: #63748f;
+        margin-top: 16px;
+        text-align: center;
+    }
     .spinner {
-        display: inline-block; width: 18px; height: 18px;
-        border: 2px solid rgba(255,255,255,0.3); border-radius: 50%;
-        border-top-color: #fff; animation: spin 0.8s linear infinite;
+        display: inline-block;
+        width: 18px;
+        height: 18px;
+        border: 2px solid rgba(255, 255, 255, 0.3);
+        border-radius: 50%;
+        border-top-color: #fff;
+        animation: spin 0.8s linear infinite;
     }
     @keyframes spin { to { transform: rotate(360deg); } }
+
     .loading-overlay {
-        text-align: center; padding: 40px 20px; color: #4a5b7a;
+        text-align: center;
+        padding: 40px 20px;
+        color: #4a5b7a;
     }
     .loading-overlay .spinner-lg {
-        width: 40px; height: 40px; border: 4px solid #e3eaf6;
-        border-top-color: #1a3a6e; border-radius: 50%;
-        animation: spin 1s linear infinite; margin: 0 auto 16px;
+        width: 40px;
+        height: 40px;
+        border: 4px solid #e3eaf6;
+        border-top-color: #1a3a6e;
+        border-radius: 50%;
+        animation: spin 1s linear infinite;
+        margin: 0 auto 16px;
     }
-    .small-note { font-size: 0.85rem; color: #63748f; margin-top: 16px; text-align: center; }
+    .config-error {
+        background: #fde0dc;
+        color: #a02c1a;
+        border-radius: 12px;
+        padding: 12px 16px;
+        font-size: 0.85rem;
+        margin-top: 16px;
+        line-height: 1.5;
+        text-align: center;
+    }
 </style>
 </head>
 <body>
-<div class="card" id="appCard">
+<div class="card">
+    <!-- Trạng thái đang tải cấu hình -->
     <div class="loading-overlay" id="loadingOverlay">
         <div class="spinner-lg"></div>
         <div>Đang tải cấu hình...</div>
     </div>
 
+    <!-- Nội dung chính (ẩn cho đến khi tải xong) -->
     <div id="mainContent" class="hidden">
         <h1>🔐 Xác minh 2 bước</h1>
         <div class="subhead">Hoàn thành cả hai bước để mở khóa liên kết</div>
@@ -103,8 +240,12 @@
                 <div class="step-number">1</div>
                 <div class="step-title" id="step1Title">Đăng ký Kênh YouTube</div>
             </div>
-            <div class="step-desc" id="step1Desc">Nhấn nút bên dưới để mở kênh YouTube. Sau đó đăng ký Kênh.</div>
-            <button class="btn" id="openChannelBtn"><i>▶</i> Mở kênh YouTube</button>
+            <div class="step-desc" id="step1Desc">
+                Nhấn nút bên dưới để mở kênh YouTube. Sau đó đăng ký Kênh.
+            </div>
+            <button class="btn" id="openChannelBtn">
+                <i>▶</i> Mở kênh YouTube
+            </button>
             <div id="step1TimerContainer" class="timer-badge hidden">
                 <span>⏳ Đang xác minh</span>
                 <strong id="step1Countdown">10</strong>
@@ -119,14 +260,19 @@
                 <div class="step-number">2</div>
                 <div class="step-title">Xem video bên dưới</div>
             </div>
-            <div class="step-desc" id="step2Desc">Click vào video và xem liên tục 30 giây. Video sẽ mở khóa nút cuối.</div>
+            <div class="step-desc" id="step2Desc">
+                Click vào video và xem liên tục 30 giây. Video sẽ mở khóa nút cuối.
+            </div>
+
             <div class="iframe-wrapper">
                 <iframe id="videoIframe"
                         src="about:blank"
                         title="Video cần xem"
                         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                        allowfullscreen></iframe>
+                        allowfullscreen>
+                </iframe>
             </div>
+
             <div id="step2Status" class="status-message warning" style="margin-top:14px;">
                 ⏳ Chưa xem video. Hãy click vào video và xem 30 giây.
             </div>
@@ -145,44 +291,62 @@
                 🔓 Mở khóa liên kết (hoàn tất)
             </a>
         </div>
-        <div class="small-note">* Hoàn thành bước 1 và bước 2 để kích hoạt.</div>
+        <div class="small-note">
+            * Hoàn thành bước 1 và bước 2 để kích hoạt.
+        </div>
     </div>
+
+    <!-- Khối lỗi (nếu tải config thất bại hoàn toàn) -->
+    <div id="configErrorBox" class="config-error hidden"></div>
 </div>
 
 <script>
 (function() {
     'use strict';
 
-    // ====== CẤU HÌNH MẶC ĐỊNH (fallback nếu fetch lỗi) ======
+    // ================================================================
+    // ⚠️ URL CẤU HÌNH — ĐỔI TẠI ĐÂY NẾU CẦN
+    // ================================================================
+    const CONFIG_URL = 'https://khoindvn.top/unlock/config.json';
+
+    // ================================================================
+    // CẤU HÌNH MẶC ĐỊNH (fallback nếu fetch lỗi)
+    // ================================================================
     const DEFAULTS = {
-        channel: 'https://www.youtube.com/@YouTube',
+        channel: 'https://www.youtube.com/@PSB_Gaming_99',
         video: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ',
-        final: 'https://example.com',
+        final: 'https://gmvmoba.com',
         step1Seconds: 10,
         step2Seconds: 30
     };
 
-    // ====== DOM ======
+    // ================================================================
+    // DOM REFERENCES
+    // ================================================================
     const $ = id => document.getElementById(id);
-    const loadingOverlay = $('loadingOverlay');
-    const mainContent = $('mainContent');
 
-    const openChannelBtn = $('openChannelBtn');
-    const step1TimerContainer = $('step1TimerContainer');
-    const step1CountdownSpan = $('step1Countdown');
-    const step1Status = $('step1Status');
-    const step1Desc = $('step1Desc');
+    const loadingOverlay  = $('loadingOverlay');
+    const mainContent     = $('mainContent');
+    const configErrorBox  = $('configErrorBox');
 
-    const step2Div = $('step2');
-    const videoIframe = $('videoIframe');
-    const step2Status = $('step2Status');
-    const step2TimerContainer = $('step2TimerContainer');
-    const step2CountdownSpan = $('step2Countdown');
-    const step2Desc = $('step2Desc');
+    const openChannelBtn         = $('openChannelBtn');
+    const step1TimerContainer    = $('step1TimerContainer');
+    const step1CountdownSpan     = $('step1Countdown');
+    const step1Status            = $('step1Status');
+    const step1Desc              = $('step1Desc');
 
-    const finalLink = $('finalLink');
+    const step2Div               = $('step2');
+    const videoIframe            = $('videoIframe');
+    const step2Status            = $('step2Status');
+    const step2TimerContainer    = $('step2TimerContainer');
+    const step2CountdownSpan     = $('step2Countdown');
+    const step2Desc              = $('step2Desc');
 
-    // ====== STATE ======
+    const finalLink              = $('finalLink');
+
+    // ================================================================
+    // STATE
+    // ================================================================
     let CFG = { ...DEFAULTS };
     let step1Completed = false;
     let step2Completed = false;
@@ -193,8 +357,11 @@
     let videoPlaying = false;
     let player = null;
     let ytReady = false;
+    let configLoadedFromRemote = false;
 
-    // ====== HELPERS ======
+    // ================================================================
+    // HELPERS
+    // ================================================================
     function getYouTubeId(url) {
         if (!url) return null;
         url = url.trim();
@@ -207,32 +374,59 @@
         return null;
     }
 
-    // ====== TẢI CẤU HÌNH ======
+    // ================================================================
+    // TẢI CẤU HÌNH TỪ HOST (khoindvn.top)
+    // ================================================================
     async function loadConfig() {
         try {
-            // Thêm timestamp để tránh cache
-            const res = await fetch('config.json?t=' + Date.now(), { cache: 'no-store' });
-            if (!res.ok) throw new Error('HTTP ' + res.status);
+            const url = CONFIG_URL + (CONFIG_URL.includes('?') ? '&' : '?') + 't=' + Date.now();
+            const res = await fetch(url, {
+                method: 'GET',
+                cache: 'no-store',
+                mode: 'cors',
+                headers: { 'Accept': 'application/json' }
+            });
+            if (!res.ok) throw new Error('HTTP ' + res.status + ' ' + res.statusText);
             const data = await res.json();
+
             CFG = {
-                channel: data.channel || DEFAULTS.channel,
-                video: data.video || DEFAULTS.video,
-                final: data.final || DEFAULTS.final,
-                step1Seconds: parseInt(data.step1Seconds, 10) || DEFAULTS.step1Seconds,
-                step2Seconds: parseInt(data.step2Seconds, 10) || DEFAULTS.step2Seconds
+                channel:       typeof data.channel === 'string' && data.channel.trim()
+                                   ? data.channel.trim() : DEFAULTS.channel,
+                video:         typeof data.video === 'string' && data.video.trim()
+                                   ? data.video.trim() : DEFAULTS.video,
+                final:         typeof data.final === 'string' && data.final.trim()
+                                   ? data.final.trim() : DEFAULTS.final,
+                step1Seconds:  clampInt(data.step1Seconds, 1, 300, DEFAULTS.step1Seconds),
+                step2Seconds:  clampInt(data.step2Seconds, 1, 600, DEFAULTS.step2Seconds)
             };
-        } catch (e) {
-            console.warn('Không tải được config.json, dùng mặc định:', e);
+            configLoadedFromRemote = true;
+            console.log('[config] Đã tải từ', CONFIG_URL, CFG);
+        } catch (err) {
+            console.warn('[config] Không tải được config từ host:', err);
             CFG = { ...DEFAULTS };
+            configLoadedFromRemote = false;
         }
         applyConfig();
     }
 
+    function clampInt(v, min, max, fallback) {
+        const n = parseInt(v, 10);
+        if (isNaN(n)) return fallback;
+        return Math.min(max, Math.max(min, n));
+    }
+
+    // ================================================================
+    // ÁP DỤNG CẤU HÌNH VÀO GIAO DIỆN
+    // ================================================================
     function applyConfig() {
-        // Cập nhật mô tả động
-        step1Desc.textContent = 'Nhấn nút bên dưới để mở kênh YouTube. Sau đó đăng ký Kênh và đợi ' + CFG.step1Seconds + ' giây xác minh.';
-        step2Desc.textContent = 'Click vào video và xem liên tục ' + CFG.step2Seconds + ' giây. Video sẽ mở khóa nút cuối.';
-        step2Status.textContent = '⏳ Chưa xem video. Hãy click vào video và xem ' + CFG.step2Seconds + ' giây.';
+        // Cập nhật mô tả động theo thời gian cấu hình
+        step1Desc.textContent = 'Nhấn nút bên dưới để mở kênh YouTube. Sau đó đăng ký Kênh và đợi '
+                              + CFG.step1Seconds + ' giây xác minh.';
+        step2Desc.textContent = 'Click vào video và xem liên tục '
+                              + CFG.step2Seconds + ' giây. Video sẽ mở khóa nút cuối.';
+        step2Status.textContent = '⏳ Chưa xem video. Hãy click vào video và xem '
+                                + CFG.step2Seconds + ' giây.';
+        step2Status.className = 'status-message warning';
 
         // Gán link cuối
         finalLink.setAttribute('href', CFG.final);
@@ -240,30 +434,49 @@
         // Gán iframe video
         const ytId = getYouTubeId(CFG.video);
         if (ytId) {
-            videoIframe.src = 'https://www.youtube.com/embed/' + ytId + '?enablejsapi=1&autoplay=0&rel=0';
+            videoIframe.src = 'https://www.youtube.com/embed/' + ytId
+                            + '?enablejsapi=1&autoplay=0&rel=0&origin=' + encodeURIComponent(location.origin);
         } else {
-            console.warn('Link video không hợp lệ:', CFG.video);
+            console.warn('[config] Link video không hợp lệ:', CFG.video);
         }
 
-        // Hiển thị UI
+        // Hiện UI chính
         loadingOverlay.classList.add('hidden');
         mainContent.classList.remove('hidden');
 
-        // Kích hoạt YT API nếu chưa
+        // Nếu fetch thất bại → hiện cảnh báo nhỏ (nhưng vẫn cho dùng mặc định)
+        if (!configLoadedFromRemote) {
+            configErrorBox.textContent = '⚠️ Không tải được cấu hình từ máy chủ. Đang dùng giá trị mặc định. Vui lòng tải lại trang sau.';
+            configErrorBox.classList.remove('hidden');
+        }
+
+        // Khởi động YouTube IFrame API (nếu có video hợp lệ)
         if (ytId) {
             loadYouTubeAPI();
         }
+
+        // Cập nhật nút cuối
+        updateFinalLinkState();
     }
 
-    // ====== YOUTUBE IFRAME API ======
+    // ================================================================
+    // YOUTUBE IFRAME API
+    // ================================================================
     function loadYouTubeAPI() {
         if (window.YT && window.YT.Player) {
             ytReady = true;
             createPlayer();
             return;
         }
-        // Đã có script đang tải?
-        if (document.getElementById('yt-api-script')) return;
+        // Tránh nạp script 2 lần
+        if (document.getElementById('yt-api-script')) {
+            // Script đã có, chờ callback onYouTubeIframeAPIReady
+            window.onYouTubeIframeAPIReady = function() {
+                ytReady = true;
+                createPlayer();
+            };
+            return;
+        }
         const tag = document.createElement('script');
         tag.id = 'yt-api-script';
         tag.src = 'https://www.youtube.com/iframe_api';
@@ -279,10 +492,13 @@
         if (!ytReady || player) return;
         try {
             player = new YT.Player('videoIframe', {
-                events: { 'onStateChange': onPlayerStateChange }
+                events: {
+                    'onStateChange': onPlayerStateChange,
+                    'onReady': function() { /* console.log('YT player ready'); */ }
+                }
             });
         } catch (e) {
-            console.warn('Không tạo được YT Player:', e);
+            console.warn('[YT] Không tạo được player:', e);
         }
     }
 
@@ -300,12 +516,15 @@
         }
     }
 
-    // ====== BƯỚC 1 ======
+    // ================================================================
+    // CẬP NHẬT TRẠNG THÁI NÚT CUỐI
+    // ================================================================
     function updateFinalLinkState() {
         if (step1Completed && step2Completed) {
             finalLink.style.pointerEvents = 'auto';
             finalLink.style.opacity = '1';
             finalLink.onclick = null;
+            finalLink.setAttribute('href', CFG.final);
         } else {
             finalLink.style.pointerEvents = 'none';
             finalLink.style.opacity = '0.5';
@@ -318,12 +537,25 @@
         step2Div.style.pointerEvents = 'auto';
     }
 
+    // ================================================================
+    // BƯỚC 1: Mở kênh + đếm ngược step1Seconds
+    // ================================================================
     openChannelBtn.addEventListener('click', function() {
-        window.open(CFG.channel, '_blank');
+        // Mở kênh trong tab mới
+        try {
+            window.open(CFG.channel, '_blank', 'noopener');
+        } catch (e) {
+            console.warn('Không mở được tab mới:', e);
+        }
+
+        // Nếu đang đếm thì không chạy lại
         if (step1TimerInterval) return;
 
+        // Hiệu ứng
         openChannelBtn.disabled = true;
         openChannelBtn.innerHTML = '<span class="spinner"></span> Đang xác minh...';
+
+        // Hiển thị badge đếm ngược
         step1TimerContainer.classList.remove('hidden');
         step1CountdownSpan.textContent = CFG.step1Seconds;
 
@@ -331,47 +563,62 @@
         step1TimerInterval = setInterval(() => {
             remaining -= 1;
             step1CountdownSpan.textContent = remaining;
+
             if (remaining <= 0) {
                 clearInterval(step1TimerInterval);
                 step1TimerInterval = null;
+
                 step1Completed = true;
                 step1CountdownSpan.textContent = '0';
                 step1TimerContainer.classList.add('hidden');
+
                 step1Status.classList.remove('hidden');
                 step1Status.textContent = '✅ Đã xác minh kênh YouTube (' + CFG.step1Seconds + 's)';
                 step1Status.className = 'status-message success';
+
                 openChannelBtn.disabled = false;
                 openChannelBtn.innerHTML = '✅ Đã xác minh';
                 openChannelBtn.style.background = '#2c6e4f';
+
                 enableStep2();
                 updateFinalLinkState();
             }
         }, 1000);
     });
 
-    // ====== BƯỚC 2 ======
+    // ================================================================
+    // BƯỚC 2: Đếm thời gian xem video
+    // ================================================================
     function startWatchingTimer() {
         if (step2Completed || step2TimerInterval) return;
+
         step2TimerContainer.classList.remove('hidden');
         step2Status.classList.add('hidden');
+
         step2StartTime = Date.now() - (step2WatchedSeconds * 1000);
 
         step2TimerInterval = setInterval(() => {
             if (!videoPlaying) return;
+
             const elapsed = Math.floor((Date.now() - step2StartTime) / 1000);
             step2WatchedSeconds = Math.min(elapsed, CFG.step2Seconds);
             step2CountdownSpan.textContent = step2WatchedSeconds;
+
             if (step2WatchedSeconds >= CFG.step2Seconds) {
                 clearInterval(step2TimerInterval);
                 step2TimerInterval = null;
                 step2Completed = true;
+
                 step2TimerContainer.classList.add('hidden');
                 step2Status.classList.remove('hidden');
-                step2Status.textContent = '✅ Đã xem đủ ' + CFG.step2Seconds + ' giây! Bạn có thể mở khóa liên kết.';
+                step2Status.textContent = '✅ Đã xem đủ ' + CFG.step2Seconds
+                                        + ' giây! Bạn có thể mở khóa liên kết.';
                 step2Status.className = 'status-message success';
+
                 if (player && player.pauseVideo) {
                     try { player.pauseVideo(); } catch (e) {}
                 }
+
                 updateFinalLinkState();
             }
         }, 200);
@@ -384,14 +631,18 @@
         }
         if (!step2Completed) {
             step2Status.classList.remove('hidden');
-            step2Status.textContent = '⏸️ Video đã dừng. Hãy tiếp tục xem để đủ ' + CFG.step2Seconds + ' giây.';
+            step2Status.textContent = '⏸️ Video đã dừng. Hãy tiếp tục xem để đủ '
+                                    + CFG.step2Seconds + ' giây.';
             step2Status.className = 'status-message warning';
         }
     }
 
-    // ====== KHỞI TẠO ======
+    // ================================================================
+    // KHỞI TẠO
+    // ================================================================
     updateFinalLinkState();
     loadConfig();
+
 })();
 </script>
 </body>
