@@ -1,410 +1,522 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Admin · Cấu hình xác minh</title>
-    <style>
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            font-family: system-ui, 'Segoe UI', Roboto, sans-serif;
-        }
-        body {
-            background: linear-gradient(145deg, #f8f9ff 0%, #eef1fa 100%);
-            min-height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: flex-start;
-            padding: 24px 16px;
-        }
-        .card {
-            background: rgba(255, 255, 255, 0.95);
-            backdrop-filter: blur(8px);
-            width: 100%;
-            max-width: 680px;
-            border-radius: 28px;
-            box-shadow: 0 20px 40px -12px rgba(0, 20, 50, 0.25), 0 8px 24px -8px rgba(0, 0, 0, 0.1);
-            padding: 28px 24px 32px;
-            border: 1px solid rgba(255, 255, 255, 0.7);
-        }
-        h1 {
-            font-size: 1.6rem;
-            font-weight: 700;
-            color: #0b1e3a;
-            margin-bottom: 4px;
-        }
-        .subhead {
-            color: #4a5b7a;
-            margin-bottom: 24px;
-            font-size: 0.95rem;
-            border-bottom: 1px solid #dfe5f0;
-            padding-bottom: 16px;
-        }
-        .field {
-            margin-bottom: 22px;
-        }
-        label {
-            display: block;
-            font-weight: 600;
-            color: #1a3a6e;
-            margin-bottom: 8px;
-            font-size: 0.95rem;
-        }
-        .hint {
-            font-size: 0.82rem;
-            color: #63748f;
-            margin-top: 6px;
-            line-height: 1.4;
-        }
-        input[type="text"],
-        input[type="url"] {
-            width: 100%;
-            padding: 12px 16px;
-            border: 1.5px solid #d9e0ed;
-            border-radius: 14px;
-            font-size: 0.95rem;
-            background: #fafbff;
-            color: #0b1e3a;
-            transition: 0.2s;
-            outline: none;
-        }
-        input:focus {
-            border-color: #1a3a6e;
-            box-shadow: 0 0 0 4px #1a3a6e18;
-            background: #fff;
-        }
-        .btn {
-            background: #1a3a6e;
-            border: none;
-            color: white;
-            padding: 14px 22px;
-            font-weight: 600;
-            font-size: 1rem;
-            border-radius: 60px;
-            width: 100%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 10px;
-            cursor: pointer;
-            transition: all 0.2s;
-            box-shadow: 0 8px 18px -6px #1a3a6e80;
-            letter-spacing: 0.2px;
-            margin-top: 8px;
-        }
-        .btn:hover {
-            background: #102c54;
-            transform: translateY(-2px);
-            box-shadow: 0 14px 22px -8px #102c54b0;
-        }
-        .btn.secondary {
-            background: #eef1fa;
-            color: #1a3a6e;
-            box-shadow: none;
-            margin-top: 12px;
-            font-size: 0.9rem;
-            padding: 10px 18px;
-        }
-        .btn.secondary:hover {
-            background: #dfe5f0;
-            transform: none;
-            box-shadow: none;
-        }
-        .btn.danger {
-            background: #d43f2b;
-            box-shadow: 0 8px 18px -6px #d43f2b80;
-            margin-top: 12px;
-            font-size: 0.9rem;
-            padding: 10px 18px;
-        }
-        .btn.danger:hover {
-            background: #b32e1c;
-        }
-        .status {
-            padding: 12px 16px;
-            border-radius: 14px;
-            font-size: 0.9rem;
-            font-weight: 500;
-            margin-top: 18px;
-            display: none;
-        }
-        .status.success {
-            display: block;
-            background: #d5f0e3;
-            color: #0b5e3c;
-        }
-        .status.error {
-            display: block;
-            background: #fde0dc;
-            color: #a02c1a;
-        }
-        .status.info {
-            display: block;
-            background: #e3eaf6;
-            color: #1a3a6e;
-        }
-        .preview {
-            background: #f5f7fc;
-            border: 1px dashed #c9d3e6;
-            border-radius: 14px;
-            padding: 14px 16px;
-            font-size: 0.85rem;
-            color: #2e3f5e;
-            margin-top: 18px;
-            word-break: break-all;
-            line-height: 1.6;
-        }
-        .preview strong {
-            color: #1a3a6e;
-        }
-        .row-btns {
-            display: flex;
-            gap: 10px;
-            flex-wrap: wrap;
-        }
-        .row-btns .btn {
-            flex: 1;
-            min-width: 140px;
-        }
-        .version {
-            text-align: center;
-            font-size: 0.75rem;
-            color: #9aabc4;
-            margin-top: 24px;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin · Cấu hình xác minh (GitHub)</title>
+<style>
+    * { box-sizing: border-box; margin: 0; font-family: system-ui, 'Segoe UI', Roboto, sans-serif; }
+    body {
+        background: linear-gradient(145deg, #f8f9ff 0%, #eef1fa 100%);
+        min-height: 100vh; display: flex; justify-content: center; align-items: flex-start;
+        padding: 24px 16px;
+    }
+    .card {
+        background: rgba(255,255,255,0.95); backdrop-filter: blur(8px);
+        width: 100%; max-width: 720px; border-radius: 28px;
+        box-shadow: 0 20px 40px -12px rgba(0,20,50,0.25), 0 8px 24px -8px rgba(0,0,0,0.1);
+        padding: 28px 24px 32px; border: 1px solid rgba(255,255,255,0.7);
+    }
+    h1 { font-size: 1.6rem; font-weight: 700; color: #0b1e3a; margin-bottom: 4px; }
+    .subhead {
+        color: #4a5b7a; margin-bottom: 24px; font-size: 0.95rem;
+        border-bottom: 1px solid #dfe5f0; padding-bottom: 16px;
+    }
+    .section-title {
+        font-weight: 700; color: #1a3a6e; margin: 20px 0 12px;
+        font-size: 1rem; display: flex; align-items: center; gap: 8px;
+    }
+    .section-title:first-of-type { margin-top: 0; }
+    .field { margin-bottom: 18px; }
+    label {
+        display: block; font-weight: 600; color: #1a3a6e;
+        margin-bottom: 8px; font-size: 0.9rem;
+    }
+    .hint { font-size: 0.8rem; color: #63748f; margin-top: 6px; line-height: 1.4; }
+    .hint code { background: #eef1fa; padding: 1px 6px; border-radius: 6px; font-size: 0.78rem; }
+    input[type="text"], input[type="url"], input[type="password"], input[type="number"] {
+        width: 100%; padding: 11px 14px; border: 1.5px solid #d9e0ed;
+        border-radius: 12px; font-size: 0.92rem; background: #fafbff;
+        color: #0b1e3a; transition: 0.2s; outline: none;
+    }
+    input:focus {
+        border-color: #1a3a6e; box-shadow: 0 0 0 4px #1a3a6e18; background: #fff;
+    }
+    .row { display: flex; gap: 12px; }
+    .row .field { flex: 1; margin-bottom: 0; }
+    .btn {
+        background: #1a3a6e; border: none; color: white;
+        padding: 13px 22px; font-weight: 600; font-size: 0.95rem;
+        border-radius: 60px; width: 100%; display: flex;
+        align-items: center; justify-content: center; gap: 10px;
+        cursor: pointer; transition: all 0.2s;
+        box-shadow: 0 8px 18px -6px #1a3a6e80; letter-spacing: 0.2px;
+    }
+    .btn:hover:not(:disabled) { background: #102c54; transform: translateY(-2px); }
+    .btn:disabled { background: #b5c2d8; cursor: not-allowed; opacity: 0.8; transform: none; }
+    .btn.secondary {
+        background: #eef1fa; color: #1a3a6e; box-shadow: none;
+        font-size: 0.88rem; padding: 10px 18px;
+    }
+    .btn.secondary:hover:not(:disabled) { background: #dfe5f0; transform: none; }
+    .btn.danger {
+        background: #d43f2b; box-shadow: 0 8px 18px -6px #d43f2b80;
+        font-size: 0.9rem; padding: 11px 18px;
+    }
+    .btn.danger:hover:not(:disabled) { background: #b32e1c; }
+    .btn-group { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 8px; }
+    .btn-group .btn { flex: 1; min-width: 140px; }
+    .status {
+        padding: 12px 16px; border-radius: 12px; font-size: 0.88rem;
+        font-weight: 500; margin-top: 14px; display: none;
+        line-height: 1.5; word-break: break-word;
+    }
+    .status.success { display: block; background: #d5f0e3; color: #0b5e3c; }
+    .status.error { display: block; background: #fde0dc; color: #a02c1a; }
+    .status.info { display: block; background: #e3eaf6; color: #1a3a6e; }
+    .status.loading { display: block; background: #fff2d9; color: #9b6b1e; }
+    .preview {
+        background: #f5f7fc; border: 1px dashed #c9d3e6;
+        border-radius: 12px; padding: 14px 16px; font-size: 0.83rem;
+        color: #2e3f5e; margin-top: 18px; word-break: break-all; line-height: 1.7;
+    }
+    .preview strong { color: #1a3a6e; display: block; margin-bottom: 6px; }
+    .badge {
+        display: inline-block; background: #1a3a6e; color: white;
+        padding: 2px 10px; border-radius: 20px; font-size: 0.7rem;
+        font-weight: 600; margin-left: 8px; vertical-align: middle;
+    }
+    .badge.ok { background: #2c8e5a; }
+    .badge.warn { background: #d4931e; }
+    .divider { height: 1px; background: #e3eaf6; margin: 22px 0; }
+    details { margin-top: 16px; }
+    details summary {
+        cursor: pointer; font-weight: 600; color: #1a3a6e;
+        font-size: 0.88rem; padding: 8px 0; user-select: none;
+    }
+    details summary:hover { color: #102c54; }
+    details .content { padding: 12px 0 0; font-size: 0.85rem; color: #4a5b7a; line-height: 1.6; }
+    details ol { padding-left: 20px; margin: 8px 0; }
+    details li { margin-bottom: 6px; }
+    .saved-token-note { font-size: 0.78rem; color: #63748f; margin-top: 6px; }
+</style>
 </head>
 <body>
 <div class="card">
     <h1>⚙️ Admin · Cấu hình xác minh</h1>
-    <div class="subhead">Cập nhật 3 liên kết cho trang xác minh 2 bước</div>
+    <div class="subhead">Cập nhật <code>config.json</code> trên GitHub — áp dụng cho <b>tất cả người dùng</b></div>
+
+    <!-- ============ PHẦN 1: CẤU HÌNH GITHUB ============ -->
+    <div class="section-title">🔐 1. Kết nối GitHub</div>
+
+    <div class="row">
+        <div class="field">
+            <label for="ghOwner">GitHub Owner</label>
+            <input type="text" id="ghOwner" placeholder="username hoặc org">
+        </div>
+        <div class="field">
+            <label for="ghRepo">Repo</label>
+            <input type="text" id="ghRepo" placeholder="verify-site">
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="field">
+            <label for="ghBranch">Branch</label>
+            <input type="text" id="ghBranch" placeholder="main" value="main">
+        </div>
+        <div class="field">
+            <label for="ghPath">Đường dẫn file</label>
+            <input type="text" id="ghPath" placeholder="config.json" value="config.json">
+        </div>
+    </div>
+
+    <div class="field">
+        <label for="ghToken">GitHub Personal Access Token <span class="badge warn">bí mật</span></label>
+        <input type="password" id="ghToken" placeholder="ghp_xxxxxxxxxxxxxxxxxxxx" autocomplete="off">
+        <div class="hint">
+            Token cần quyền <code>repo</code> (hoặc <code>Contents: Read and write</code> nếu dùng Fine-grained).
+            Token <b>chỉ lưu trong sessionStorage</b> của tab này, tự xóa khi đóng tab.
+        </div>
+        <div class="saved-token-note" id="tokenNote"></div>
+    </div>
+
+    <div class="btn-group">
+        <button class="btn secondary" id="saveConnBtn">💾 Lưu kết nối</button>
+        <button class="btn secondary" id="testConnBtn">🔍 Kiểm tra kết nối</button>
+        <button class="btn secondary" id="clearConnBtn">🗑️ Xóa token</button>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- ============ PHẦN 2: NỘI DUNG CẤU HÌNH ============ -->
+    <div class="section-title">📝 2. Nội dung cấu hình</div>
 
     <div class="field">
         <label for="channelLink">🔗 Link kênh YouTube (bước 1)</label>
         <input type="url" id="channelLink" placeholder="https://www.youtube.com/channel/...?sub_confirmation=1">
-        <div class="hint">Link mở khi người dùng bấm "Mở kênh YouTube". Nên kèm <code>?sub_confirmation=1</code>.</div>
     </div>
 
     <div class="field">
         <label for="videoLink">🎬 Link video YouTube (bước 2)</label>
-        <input type="url" id="videoLink" placeholder="https://www.youtube.com/watch?v=... hoặc https://youtu.be/...">
-        <div class="hint">Hệ thống sẽ tự chuyển thành link nhúng iframe. Ví dụ: <code>https://www.youtube.com/watch?v=mlk6l-vpkh0</code></div>
+        <input type="url" id="videoLink" placeholder="https://www.youtube.com/watch?v=...">
+        <div class="hint">Sẽ tự chuyển thành iframe embed khi lưu.</div>
     </div>
 
     <div class="field">
         <label for="finalLink">🔓 Link cuối (mở khóa)</label>
         <input type="url" id="finalLink" placeholder="https://bbmkts.com/note/1171">
-        <div class="hint">Link mở khi hoàn thành cả 2 bước.</div>
     </div>
 
-    <button class="btn" id="saveBtn">💾 Lưu cấu hình</button>
-    <button class="btn secondary" id="loadBtn">🔄 Tải cấu hình hiện tại</button>
-    <button class="btn danger" id="resetBtn">🗑️ Xóa cấu hình (về mặc định)</button>
+    <div class="row">
+        <div class="field">
+            <label for="step1Sec">⏱️ Bước 1 (giây)</label>
+            <input type="number" id="step1Sec" min="1" max="300" value="10">
+        </div>
+        <div class="field">
+            <label for="step2Sec">⏱️ Bước 2 (giây)</label>
+            <input type="number" id="step2Sec" min="1" max="600" value="30">
+        </div>
+    </div>
+
+    <div class="btn-group">
+        <button class="btn" id="saveConfigBtn">🚀 Lưu lên GitHub</button>
+    </div>
+    <div class="btn-group">
+        <button class="btn secondary" id="loadConfigBtn">🔄 Tải từ GitHub</button>
+    </div>
 
     <div id="statusMsg" class="status"></div>
 
     <div class="preview" id="previewBox">
-        <strong>Xem trước cấu hình:</strong><br>
+        <strong>Xem trước:</strong>
         <span id="previewChannel">Kênh: (chưa có)</span><br>
         <span id="previewVideo">Video: (chưa có)</span><br>
-        <span id="previewFinal">Link cuối: (chưa có)</span>
+        <span id="previewFinal">Link cuối: (chưa có)</span><br>
+        <span id="previewTiming">Thời gian: 10s / 30s</span>
     </div>
 
-    <div class="version">Admin panel · Dữ liệu lưu trong localStorage của trình duyệt này</div>
+    <details>
+        <summary>📖 Hướng dẫn tạo GitHub Token & cấu hình Pages</summary>
+        <div class="content">
+            <p><b>Tạo token:</b></p>
+            <ol>
+                <li>Vào <a href="https://github.com/settings/tokens" target="_blank">github.com/settings/tokens</a></li>
+                <li>Chọn <b>Generate new token (classic)</b></li>
+                <li>Đặt tên, chọn scope <code>repo</code> (toàn quyền repo)</li>
+                <li>Generate → copy token (chỉ hiện 1 lần)</li>
+            </ol>
+            <p><b>Nếu dùng Fine-grained token:</b> chọn đúng repo → <b>Contents: Read and write</b> → <b>Metadata: Read</b>.</p>
+            <p><b>Lưu ý:</b> Token lưu trong <code>sessionStorage</code> — mỗi lần đóng tab phải nhập lại. Không commit token lên repo.</p>
+            <p><b>Bật GitHub Pages:</b> Settings → Pages → Source: Deploy from branch → chọn branch → / (root).</p>
+        </div>
+    </details>
 </div>
 
 <script>
-    (function() {
-        // ====== CẤU HÌNH MẶC ĐỊNH (fallback) ======
-        const DEFAULTS = {
-            channel: 'https://www.youtube.com/channel/UCfbiuz1qKFm8a2XgwZ1wZUQ?sub_confirmation=1',
-            video: 'https://www.youtube.com/watch?v=mlk6l-vpkh0',
-            final: 'https://bbmkts.com/note/1171'
+(function() {
+    'use strict';
+
+    // ====== STORAGE KEYS ======
+    const CONN_KEY = 'gh_conn_v1';        // localStorage: owner, repo, branch, path
+    const TOKEN_KEY = 'gh_token_v1';      // sessionStorage: token (mất khi đóng tab)
+    const CFG_CACHE_KEY = 'cfg_cache_v1'; // localStorage: cache config đọc từ GitHub
+
+    // ====== DOM ======
+    const $ = id => document.getElementById(id);
+    const ghOwner = $('ghOwner'), ghRepo = $('ghRepo'), ghBranch = $('ghBranch'), ghPath = $('ghPath');
+    const ghToken = $('ghToken');
+    const channelLink = $('channelLink'), videoLink = $('videoLink'), finalLink = $('finalLink');
+    const step1Sec = $('step1Sec'), step2Sec = $('step2Sec');
+    const statusMsg = $('statusMsg'), tokenNote = $('tokenNote');
+    const previewChannel = $('previewChannel'), previewVideo = $('previewVideo');
+    const previewFinal = $('previewFinal'), previewTiming = $('previewTiming');
+
+    // ====== STATUS ======
+    let statusTimer = null;
+    function showStatus(text, type = 'info', autoHide = 5000) {
+        statusMsg.textContent = text;
+        statusMsg.className = 'status ' + type;
+        clearTimeout(statusTimer);
+        if (autoHide > 0) {
+            statusTimer = setTimeout(() => { statusMsg.className = 'status'; }, autoHide);
+        }
+    }
+
+    // ====== HELPERS ======
+    function getYouTubeId(url) {
+        if (!url) return null;
+        url = url.trim();
+        let m = url.match(/(?:embed\/)([a-zA-Z0-9_-]{11})/); if (m) return m[1];
+        m = url.match(/[?&]v=([a-zA-Z0-9_-]{11})/); if (m) return m[1];
+        m = url.match(/youtu\.be\/([a-zA-Z0-9_-]{11})/); if (m) return m[1];
+        m = url.match(/shorts\/([a-zA-Z0-9_-]{11})/); if (m) return m[1];
+        m = url.match(/live\/([a-zA-Z0-9_-]{11})/); if (m) return m[1];
+        if (/^[a-zA-Z0-9_-]{11}$/.test(url)) return url;
+        return null;
+    }
+
+    function updatePreview() {
+        const ch = channelLink.value.trim();
+        const vid = videoLink.value.trim();
+        const fin = finalLink.value.trim();
+        const s1 = step1Sec.value || '10';
+        const s2 = step2Sec.value || '30';
+        previewChannel.textContent = 'Kênh: ' + (ch || '(chưa có)');
+        const ytId = getYouTubeId(vid);
+        previewVideo.textContent = 'Video: ' + (vid || '(chưa có)') + (ytId ? ' → embed: ' + ytId : '');
+        previewFinal.textContent = 'Link cuối: ' + (fin || '(chưa có)');
+        previewTiming.textContent = 'Thời gian: ' + s1 + 's / ' + s2 + 's';
+    }
+
+    // ====== CONNECTION STORAGE ======
+    function saveConnection() {
+        const conn = {
+            owner: ghOwner.value.trim(),
+            repo: ghRepo.value.trim(),
+            branch: ghBranch.value.trim() || 'main',
+            path: ghPath.value.trim() || 'config.json'
+        };
+        if (!conn.owner || !conn.repo) {
+            showStatus('⚠️ Vui lòng nhập Owner và Repo.', 'error');
+            return false;
+        }
+        localStorage.setItem(CONN_KEY, JSON.stringify(conn));
+        if (ghToken.value.trim()) {
+            sessionStorage.setItem(TOKEN_KEY, ghToken.value.trim());
+        }
+        showStatus('✅ Đã lưu kết nối GitHub (token trong sessionStorage).', 'success');
+        updateTokenNote();
+        return true;
+    }
+
+    function loadConnection() {
+        try {
+            const raw = localStorage.getItem(CONN_KEY);
+            if (raw) {
+                const c = JSON.parse(raw);
+                ghOwner.value = c.owner || '';
+                ghRepo.value = c.repo || '';
+                ghBranch.value = c.branch || 'main';
+                ghPath.value = c.path || 'config.json';
+            }
+        } catch (e) {}
+        const tok = sessionStorage.getItem(TOKEN_KEY);
+        if (tok) {
+            ghToken.value = tok;
+        }
+        updateTokenNote();
+    }
+
+    function clearToken() {
+        sessionStorage.removeItem(TOKEN_KEY);
+        ghToken.value = '';
+        updateTokenNote();
+        showStatus('🗑️ Đã xóa token khỏi session.', 'info');
+    }
+
+    function updateTokenNote() {
+        const has = !!sessionStorage.getItem(TOKEN_KEY);
+        tokenNote.textContent = has
+            ? '✓ Token đã được lưu trong session tab này.'
+            : 'Chưa có token trong session. Nhập token để lưu.';
+    }
+
+    function getConn() {
+        try {
+            const c = JSON.parse(localStorage.getItem(CONN_KEY) || '{}');
+            const token = sessionStorage.getItem(TOKEN_KEY);
+            return {
+                owner: c.owner, repo: c.repo,
+                branch: c.branch || 'main',
+                path: c.path || 'config.json',
+                token: token
+            };
+        } catch (e) { return {}; }
+    }
+
+    // ====== GITHUB API ======
+    const API_BASE = 'https://api.github.com';
+
+    async function ghRequest(method, url, body) {
+        const conn = getConn();
+        const headers = {
+            'Accept': 'application/vnd.github+json',
+            'X-GitHub-Api-Version': '2022-11-28'
+        };
+        if (conn.token) headers['Authorization'] = 'Bearer ' + conn.token;
+        const opts = { method, headers };
+        if (body) {
+            headers['Content-Type'] = 'application/json';
+            opts.body = JSON.stringify(body);
+        }
+        const res = await fetch(url, opts);
+        let data = null;
+        try { data = await res.json(); } catch (e) {}
+        if (!res.ok) {
+            const msg = data && data.message ? data.message : 'HTTP ' + res.status;
+            throw new Error(msg);
+        }
+        return data;
+    }
+
+    function ghContentUrl(conn) {
+        return API_BASE + '/repos/' + conn.owner + '/' + conn.repo + '/contents/' + conn.path;
+    }
+
+    async function fetchConfig() {
+        const conn = getConn();
+        if (!conn.owner || !conn.repo) {
+            throw new Error('Chưa cấu hình Owner/Repo.');
+        }
+        if (!conn.token) {
+            throw new Error('Chưa có token. Nhập token và bấm Lưu kết nối.');
+        }
+        const url = ghContentUrl(conn) + '?ref=' + encodeURIComponent(conn.branch);
+        const data = await ghRequest('GET', url);
+        // data.content là base64
+        const content = decodeURIComponent(escape(atob(data.content.replace(/\n/g, ''))));
+        let parsed;
+        try { parsed = JSON.parse(content); }
+        catch (e) { throw new Error('File config.json không phải JSON hợp lệ.'); }
+        return { config: parsed, sha: data.sha };
+    }
+
+    async function saveConfigToGithub() {
+        const conn = getConn();
+        if (!conn.owner || !conn.repo) {
+            showStatus('⚠️ Vui lòng cấu hình GitHub ở phần 1.', 'error');
+            return;
+        }
+        if (!conn.token) {
+            showStatus('⚠️ Chưa có token. Nhập token và bấm Lưu kết nối.', 'error');
+            return;
+        }
+
+        // Validate
+        const ch = channelLink.value.trim();
+        const vid = videoLink.value.trim();
+        const fin = finalLink.value.trim();
+        const s1 = parseInt(step1Sec.value, 10) || 10;
+        const s2 = parseInt(step2Sec.value, 10) || 30;
+
+        if (!ch) { showStatus('⚠️ Thiếu link kênh.', 'error'); return; }
+        if (!vid) { showStatus('⚠️ Thiếu link video.', 'error'); return; }
+        if (!getYouTubeId(vid)) { showStatus('⚠️ Link video YouTube không hợp lệ.', 'error'); return; }
+        if (!fin) { showStatus('⚠️ Thiếu link cuối.', 'error'); return; }
+        if (!ch.startsWith('http') || !fin.startsWith('http')) {
+            showStatus('⚠️ Link phải bắt đầu bằng http/https.', 'error'); return;
+        }
+        if (s1 < 1 || s1 > 300) { showStatus('⚠️ Bước 1 phải từ 1-300 giây.', 'error'); return; }
+        if (s2 < 1 || s2 > 600) { showStatus('⚠️ Bước 2 phải từ 1-600 giây.', 'error'); return; }
+
+        const config = {
+            channel: ch,
+            video: vid,
+            final: fin,
+            step1Seconds: s1,
+            step2Seconds: s2,
+            updatedAt: new Date().toISOString()
         };
 
-        const STORAGE_KEY = 'verify_config_v1';
+        showStatus('⏳ Đang lưu lên GitHub...', 'loading', 0);
+        $('saveConfigBtn').disabled = true;
 
-        // ====== DOM ======
-        const channelInput = document.getElementById('channelLink');
-        const videoInput = document.getElementById('videoLink');
-        const finalInput = document.getElementById('finalLink');
-        const saveBtn = document.getElementById('saveBtn');
-        const loadBtn = document.getElementById('loadBtn');
-        const resetBtn = document.getElementById('resetBtn');
-        const statusMsg = document.getElementById('statusMsg');
-        const previewChannel = document.getElementById('previewChannel');
-        const previewVideo = document.getElementById('previewVideo');
-        const previewFinal = document.getElementById('previewFinal');
-
-        // ====== HÀM TIỆN ÍCH ======
-        function showStatus(text, type = 'info') {
-            statusMsg.textContent = text;
-            statusMsg.className = 'status ' + type;
-            // Tự ẩn sau 4s
-            clearTimeout(showStatus._t);
-            showStatus._t = setTimeout(() => {
-                statusMsg.className = 'status';
-            }, 4000);
-        }
-
-        // Chuẩn hoá link video YouTube -> embed id
-        function getYouTubeId(url) {
-            if (!url) return null;
-            url = url.trim();
-            // Đã là embed
-            const embedMatch = url.match(/(?:embed\/)([a-zA-Z0-9_-]{11})/);
-            if (embedMatch) return embedMatch[1];
-            // watch?v=
-            const watchMatch = url.match(/[?&]v=([a-zA-Z0-9_-]{11})/);
-            if (watchMatch) return watchMatch[1];
-            // youtu.be/
-            const shortMatch = url.match(/youtu\.be\/([a-zA-Z0-9_-]{11})/);
-            if (shortMatch) return shortMatch[1];
-            // shorts/
-            const shortsMatch = url.match(/shorts\/([a-zA-Z0-9_-]{11})/);
-            if (shortsMatch) return shortsMatch[1];
-            // live/
-            const liveMatch = url.match(/live\/([a-zA-Z0-9_-]{11})/);
-            if (liveMatch) return liveMatch[1];
-            // Có thể là ID thuần
-            if (/^[a-zA-Z0-9_-]{11}$/.test(url)) return url;
-            return null;
-        }
-
-        // Cập nhật preview
-        function updatePreview(config) {
-            previewChannel.textContent = 'Kênh: ' + (config.channel || '(chưa có)');
-            previewVideo.textContent = 'Video: ' + (config.video || '(chưa có)');
-            const vid = getYouTubeId(config.video);
-            if (vid) {
-                previewVideo.textContent += ' → embed: ' + vid;
-            }
-            previewFinal.textContent = 'Link cuối: ' + (config.final || '(chưa có)');
-        }
-
-        // Tải cấu hình từ localStorage (hoặc mặc định)
-        function loadConfig() {
+        try {
+            // Lấy SHA hiện tại (nếu file tồn tại)
+            let sha = null;
             try {
-                const raw = localStorage.getItem(STORAGE_KEY);
-                if (raw) {
-                    const parsed = JSON.parse(raw);
-                    return {
-                        channel: parsed.channel || DEFAULTS.channel,
-                        video: parsed.video || DEFAULTS.video,
-                        final: parsed.final || DEFAULTS.final
-                    };
-                }
+                const existing = await fetchConfig();
+                sha = existing.sha;
             } catch (e) {
-                console.warn('Lỗi đọc cấu hình:', e);
+                // File có thể chưa tồn tại → tạo mới
+                sha = null;
             }
-            return { ...DEFAULTS };
+
+            const body = {
+                message: 'Update verify config via admin @ ' + new Date().toISOString(),
+                content: btoa(unescape(encodeURIComponent(JSON.stringify(config, null, 2)))),
+                branch: conn.branch
+            };
+            if (sha) body.sha = sha;
+
+            await ghRequest('PUT', ghContentUrl(conn), body);
+            localStorage.setItem(CFG_CACHE_KEY, JSON.stringify(config));
+            updatePreview();
+            showStatus('✅ Đã lưu config.json lên GitHub thành công! Người dùng sẽ thấy sau khi GitHub Pages rebuild (khoảng 1-2 phút).', 'success', 8000);
+        } catch (err) {
+            showStatus('❌ Lỗi: ' + err.message, 'error', 8000);
+        } finally {
+            $('saveConfigBtn').disabled = false;
         }
+    }
 
-        // Điền vào input
-        function fillInputs(config) {
-            channelInput.value = config.channel || '';
-            videoInput.value = config.video || '';
-            finalInput.value = config.final || '';
-            updatePreview(config);
+    async function loadConfigFromGithub() {
+        showStatus('⏳ Đang tải config.json từ GitHub...', 'loading', 0);
+        $('loadConfigBtn').disabled = true;
+        try {
+            const { config } = await fetchConfig();
+            channelLink.value = config.channel || '';
+            videoLink.value = config.video || '';
+            finalLink.value = config.final || '';
+            step1Sec.value = config.step1Seconds || 10;
+            step2Sec.value = config.step2Seconds || 30;
+            localStorage.setItem(CFG_CACHE_KEY, JSON.stringify(config));
+            updatePreview();
+            showStatus('✅ Đã tải cấu hình từ GitHub.', 'success');
+        } catch (err) {
+            showStatus('❌ Không tải được: ' + err.message, 'error', 8000);
+        } finally {
+            $('loadConfigBtn').disabled = false;
         }
+    }
 
-        // Lưu cấu hình
-        function saveConfig() {
-            const channel = channelInput.value.trim();
-            const video = videoInput.value.trim();
-            const final = finalInput.value.trim();
-
-            // Validate cơ bản
-            if (!channel) {
-                showStatus('⚠️ Vui lòng nhập link kênh YouTube.', 'error');
-                return;
-            }
-            if (!video) {
-                showStatus('⚠️ Vui lòng nhập link video YouTube.', 'error');
-                return;
-            }
-            if (!final) {
-                showStatus('⚠️ Vui lòng nhập link cuối.', 'error');
-                return;
-            }
-            if (!getYouTubeId(video)) {
-                showStatus('⚠️ Link video YouTube không hợp lệ. Kiểm tra lại.', 'error');
-                return;
-            }
-            if (!channel.startsWith('http')) {
-                showStatus('⚠️ Link kênh phải bắt đầu bằng http/https.', 'error');
-                return;
-            }
-            if (!final.startsWith('http')) {
-                showStatus('⚠️ Link cuối phải bắt đầu bằng http/https.', 'error');
-                return;
-            }
-
-            const config = { channel, video, final };
-            try {
-                localStorage.setItem(STORAGE_KEY, JSON.stringify(config));
-                updatePreview(config);
-                showStatus('✅ Đã lưu cấu hình thành công! Trang xác minh sẽ dùng dữ liệu này.', 'success');
-            } catch (e) {
-                showStatus('❌ Lỗi lưu: ' + e.message, 'error');
-            }
+    async function testConnection() {
+        showStatus('⏳ Đang kiểm tra kết nối...', 'loading', 0);
+        const conn = getConn();
+        if (!conn.token) {
+            showStatus('⚠️ Chưa có token.', 'error');
+            return;
         }
-
-        // Tải lại cấu hình vào input
-        function reloadConfig() {
-            const config = loadConfig();
-            fillInputs(config);
-            showStatus('🔄 Đã tải cấu hình hiện tại.', 'info');
+        if (!conn.owner || !conn.repo) {
+            showStatus('⚠️ Chưa nhập Owner/Repo.', 'error');
+            return;
         }
-
-        // Reset về mặc định
-        function resetConfig() {
-            if (!confirm('Bạn có chắc muốn xóa cấu hình và quay về mặc định?')) return;
-            try {
-                localStorage.removeItem(STORAGE_KEY);
-                fillInputs(DEFAULTS);
-                showStatus('🗑️ Đã xóa cấu hình. Đang dùng giá trị mặc định.', 'info');
-            } catch (e) {
-                showStatus('❌ Lỗi: ' + e.message, 'error');
-            }
+        try {
+            const repo = await ghRequest('GET', API_BASE + '/repos/' + conn.owner + '/' + conn.repo);
+            showStatus('✅ Kết nối OK! Repo: ' + repo.full_name + ' (quyền: ' + (repo.permissions ? (repo.permissions.push ? 'push' : 'read') : '?') + ')', 'success', 6000);
+        } catch (err) {
+            showStatus('❌ Kết nối thất bại: ' + err.message, 'error', 8000);
         }
+    }
 
-        // ====== SỰ KIỆN ======
-        saveBtn.addEventListener('click', saveConfig);
-        loadBtn.addEventListener('click', reloadConfig);
-        resetBtn.addEventListener('click', resetConfig);
+    // ====== EVENTS ======
+    $('saveConnBtn').addEventListener('click', saveConnection);
+    $('testConnBtn').addEventListener('click', testConnection);
+    $('clearConnBtn').addEventListener('click', clearToken);
+    $('saveConfigBtn').addEventListener('click', saveConfigToGithub);
+    $('loadConfigBtn').addEventListener('click', loadConfigFromGithub);
 
-        // Enter để lưu
-        [channelInput, videoInput, finalInput].forEach(inp => {
-            inp.addEventListener('keydown', (e) => {
-                if (e.key === 'Enter') {
-                    e.preventDefault();
-                    saveConfig();
-                }
-            });
-        });
+    [channelLink, videoLink, finalLink, step1Sec, step2Sec].forEach(el => {
+        el.addEventListener('input', updatePreview);
+    });
 
-        // ====== KHỞI TẠO ======
-        const initialConfig = loadConfig();
-        fillInputs(initialConfig);
+    // ====== KHỞI TẠO ======
+    loadConnection();
 
-        // Nếu chưa có gì trong localStorage, lưu mặc định luôn để trang xác minh có dữ liệu
-        if (!localStorage.getItem(STORAGE_KEY)) {
-            try {
-                localStorage.setItem(STORAGE_KEY, JSON.stringify(DEFAULTS));
-            } catch (e) {}
+    // Thử load từ cache trước (localStorage) để hiển thị nhanh
+    try {
+        const cache = JSON.parse(localStorage.getItem(CFG_CACHE_KEY) || 'null');
+        if (cache) {
+            channelLink.value = cache.channel || '';
+            videoLink.value = cache.video || '';
+            finalLink.value = cache.final || '';
+            step1Sec.value = cache.step1Seconds || 10;
+            step2Sec.value = cache.step2Seconds || 30;
         }
-
-        // Lắng nghe thay đổi từ tab khác (nếu mở nhiều tab admin)
-        window.addEventListener('storage', (e) => {
-            if (e.key === STORAGE_KEY) {
-                const cfg = loadConfig();
-                fillInputs(cfg);
-                showStatus('🔄 Cấu hình đã được cập nhật từ tab khác.', 'info');
-            }
-        });
-    })();
+    } catch (e) {}
+    updatePreview();
+})();
 </script>
 </body>
 </html>
