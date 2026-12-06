@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Xác minh 2 bước · Mở khóa link</title>
+<style>
+    * { box-sizing: border-box; margin: 0; font-family: system-ui, 'Segoe UI', Roboto, sans-serif; }
+    body {
+        background: linear-gradient(145deg, #f8f9ff 0%, #eef1fa 100%);
+        min-height: 100vh; display: flex; justify-content: center; align-items: center;
+        padding: 16px;
+    }
+    .card {
+        background: rgba(255,255,255,0.9); backdrop-filter: blur(8px);
+        width: 100%; max-width: 700px; border-radius: 32px;
+        box-shadow: 0 20px 40px -12px rgba(0,20,50,0.25), 0 8px 24px -8px rgba(0,0,0,0.1);
+        padding: 28px 24px 32px; border: 1px solid rgba(255,255,255,0.6);
+    }
+    h1 { font-size: 1.9rem; font-weight: 700; color: #0b1e3a; text-align: center; margin-bottom: 8px; }
+    .subhead {
+        text-align: center; color: #4a5b7a; margin-bottom: 24px;
+        font-size: 1rem; border-bottom: 1px solid #dfe5f0; padding-bottom: 18px;
+    }
+    .step {
+        background: #ffffffd9; border-radius: 20px; padding: 20px 20px 22px;
+        margin-bottom: 24px; border: 1px solid #e9edf5;
+        box-shadow: 0 6px 14px -6px rgba(0,0,0,0.08);
+    }
+    .step-header { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+    .step-number {
+        background: #1a3a6e; color: white; width: 32px; height: 32px;
+        border-radius: 40px; display: flex; align-items: center; justify-content: center;
+        font-weight: 700; font-size: 1rem; box-shadow: 0 6px 10px -4px #1a3a6e60;
+    }
+    .step-title { font-weight: 650; font-size: 1.2rem; color: #0b1e3a; }
+    .step-desc { color: #2e3f5e; font-size: 0.95rem; margin-bottom: 16px; line-height: 1.5; padding-left: 6px; }
+    .btn {
+        background: #1a3a6e; border: none; color: white; padding: 14px 22px;
+        font-weight: 600; font-size: 1rem; border-radius: 60px; width: 100%;
+        display: flex; align-items: center; justify-content: center; gap: 10px;
+        cursor: pointer; transition: all 0.2s; box-shadow: 0 8px 18px -6px #1a3a6e80;
+        border: 1px solid #ffffff30; text-decoration: none;
+    }
+    .btn:hover:not(:disabled) { background: #102c54; transform: translateY(-2px); box-shadow: 0 14px 22px -8px #102c54b0; }
+    .btn:disabled { background: #b5c2d8; box-shadow: none; transform: none; cursor: not-allowed; opacity: 0.8; }
+    .btn i { font-size: 1.2rem; }
+    .timer-badge {
+        background: #e3eaf6; padding: 8px 16px; border-radius: 100px;
+        font-weight: 500; font-size: 0.95rem; color: #1a3a6e;
+        display: inline-flex; align-items: center; gap: 8px; margin-top: 12px;
+    }
+    .timer-badge strong { font-weight: 700; font-size: 1.1rem; min-width: 2.2rem; text-align: center; }
+    .iframe-wrapper {
+        position: relative; border-radius: 20px; overflow: hidden;
+        background: #000; box-shadow: 0 6px 16px rgba(0,0,0,0.2);
+        margin-top: 8px; border: 2px solid #ffffff;
+    }
+    .iframe-wrapper iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: none; }
+    .status-message {
+        font-size: 0.9rem; margin-top: 10px; color: #256b4b;
+        background: #e2f3e9; padding: 8px 14px; border-radius: 100px;
+        display: inline-block; font-weight: 500;
+    }
+    .status-message.warning { color: #9b6b1e; background: #fff2d9; }
+    .status-message.success { color: #0b5e3c; background: #d5f0e3; }
+    .status-message.error { color: #a02c1a; background: #fde0dc; }
+    .final-btn { background: #d43f2b; box-shadow: 0 8px 20px -6px #d43f2b90; font-size: 1.1rem; padding: 16px 22px; }
+    .final-btn:hover:not(:disabled) { background: #b32e1c; }
+    .final-btn:disabled { background: #b5c2d8; }
+    .hidden { display: none !important; }
+    .spinner {
+        display: inline-block; width: 18px; height: 18px;
+        border: 2px solid rgba(255,255,255,0.3); border-radius: 50%;
+        border-top-color: #fff; animation: spin 0.8s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .loading-overlay {
+        text-align: center; padding: 40px 20px; color: #4a5b7a;
+    }
+    .loading-overlay .spinner-lg {
+        width: 40px; height: 40px; border: 4px solid #e3eaf6;
+        border-top-color: #1a3a6e; border-radius: 50%;
+        animation: spin 1s linear infinite; margin: 0 auto 16px;
+    }
+    .small-note { font-size: 0.85rem; color: #63748f; margin-top: 16px; text-align: center; }
+</style>
+</head>
+<body>
+<div class="card" id="appCard">
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="spinner-lg"></div>
+        <div>Đang tải cấu hình...</div>
+    </div>
+
+    <div id="mainContent" class="hidden">
+        <h1>🔐 Xác minh 2 bước</h1>
+        <div class="subhead">Hoàn thành cả hai bước để mở khóa liên kết</div>
+
+        <!-- BƯỚC 1 -->
+        <div class="step" id="step1">
+            <div class="step-header">
+                <div class="step-number">1</div>
+                <div class="step-title" id="step1Title">Đăng ký Kênh YouTube</div>
+            </div>
+            <div class="step-desc" id="step1Desc">Nhấn nút bên dưới để mở kênh YouTube. Sau đó đăng ký Kênh.</div>
+            <button class="btn" id="openChannelBtn"><i>▶</i> Mở kênh YouTube</button>
+            <div id="step1TimerContainer" class="timer-badge hidden">
+                <span>⏳ Đang xác minh</span>
+                <strong id="step1Countdown">10</strong>
+                <span>giây</span>
+            </div>
+            <div id="step1Status" class="status-message hidden" style="margin-top:12px;"></div>
+        </div>
+
+        <!-- BƯỚC 2 -->
+        <div class="step" id="step2" style="opacity:0.6; pointer-events:none;">
+            <div class="step-header">
+                <div class="step-number">2</div>
+                <div class="step-title">Xem video bên dưới</div>
+            </div>
+            <div class="step-desc" id="step2Desc">Click vào video và xem liên tục 30 giây. Video sẽ mở khóa nút cuối.</div>
+            <div class="iframe-wrapper">
+                <iframe id="videoIframe"
+                        src="about:blank"
+                        title="Video cần xem"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                        allowfullscreen></iframe>
+            </div>
+            <div id="step2Status" class="status-message warning" style="margin-top:14px;">
+                ⏳ Chưa xem video. Hãy click vào video và xem 30 giây.
+            </div>
+            <div id="step2TimerContainer" class="timer-badge hidden">
+                <span>⏱️ Đã xem</span>
+                <strong id="step2Countdown">0</strong>
+                <span>/ 30 giây</span>
+            </div>
+        </div>
+
+        <!-- NÚT CUỐI -->
+        <div style="margin-top: 12px;">
+            <a id="finalLink" href="#" class="btn final-btn" target="_blank"
+               style="pointer-events: none; opacity: 0.5;"
+               onclick="return false;">
+                🔓 Mở khóa liên kết (hoàn tất)
+            </a>
+        </div>
+        <div class="small-note">* Hoàn thành bước 1 và bước 2 để kích hoạt.</div>
+    </div>
+</div>
+
+<script>
+(function() {
+    'use strict';
+
+    // ====== CẤU HÌNH MẶC ĐỊNH (fallback nếu fetch lỗi) ======
+    const DEFAULTS = {
+        channel: 'https://www.youtube.com/@YouTube',
+        video: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ',
+        final: 'https://example.com',
+        step1Seconds: 10,
+        step2Seconds: 30
+    };
+
+    // ====== DOM ======
+    const $ = id => document.getElementById(id);
+    const loadingOverlay = $('loadingOverlay');
+    const mainContent = $('mainContent');
+
+    const openChannelBtn = $('openChannelBtn');
+    const step1TimerContainer = $('step1TimerContainer');
+    const step1CountdownSpan = $('step1Countdown');
+    const step1Status = $('step1Status');
+    const step1Desc = $('step1Desc');
+
+    const step2Div = $('step2');
+    const videoIframe = $('videoIframe');
+    const step2Status = $('step2Status');
+    const step2TimerContainer = $('step2TimerContainer');
+    const step2CountdownSpan = $('step2Countdown');
+    const step2Desc = $('step2Desc');
+
+    const finalLink = $('finalLink');
+
+    // ====== STATE ======
+    let CFG = { ...DEFAULTS };
+    let step1Completed = false;
+    let step2Completed = false;
+    let step1TimerInterval = null;
+    let step2TimerInterval = null;
+    let step2StartTime = null;
+    let step2WatchedSeconds = 0;
+    let videoPlaying = false;
+    let player = null;
+    let ytReady = false;
+
+    // ====== HELPERS ======
+    function getYouTubeId(url) {
+        if (!url) return null;
+        url = url.trim();
+        let m = url.match(/(?:embed\/)([a-zA-Z0-9_-]{11})/); if (m) return m[1];
+        m = url.match(/[?&]v=([a-zA-Z0-9_-]{11})/); if (m) return m[1];
+        m = url.match(/youtu\.be\/([a-zA-Z0-9_-]{11})/); if (m) return m[1];
+        m = url.match(/shorts\/([a-zA-Z0-9_-]{11})/); if (m) return m[1];
+        m = url.match(/live\/([a-zA-Z0-9_-]{11})/); if (m) return m[1];
+        if (/^[a-zA-Z0-9_-]{11}$/.test(url)) return url;
+        return null;
+    }
+
+    // ====== TẢI CẤU HÌNH ======
+    async function loadConfig() {
+        try {
+            // Thêm timestamp để tránh cache
+            const res = await fetch('config.json?t=' + Date.now(), { cache: 'no-store' });
+            if (!res.ok) throw new Error('HTTP ' + res.status);
+            const data = await res.json();
+            CFG = {
+                channel: data.channel || DEFAULTS.channel,
+                video: data.video || DEFAULTS.video,
+                final: data.final || DEFAULTS.final,
+                step1Seconds: parseInt(data.step1Seconds, 10) || DEFAULTS.step1Seconds,
+                step2Seconds: parseInt(data.step2Seconds, 10) || DEFAULTS.step2Seconds
+            };
+        } catch (e) {
+            console.warn('Không tải được config.json, dùng mặc định:', e);
+            CFG = { ...DEFAULTS };
+        }
+        applyConfig();
+    }
+
+    function applyConfig() {
+        // Cập nhật mô tả động
+        step1Desc.textContent = 'Nhấn nút bên dưới để mở kênh YouTube. Sau đó đăng ký Kênh và đợi ' + CFG.step1Seconds + ' giây xác minh.';
+        step2Desc.textContent = 'Click vào video và xem liên tục ' + CFG.step2Seconds + ' giây. Video sẽ mở khóa nút cuối.';
+        step2Status.textContent = '⏳ Chưa xem video. Hãy click vào video và xem ' + CFG.step2Seconds + ' giây.';
+
+        // Gán link cuối
+        finalLink.setAttribute('href', CFG.final);
+
+        // Gán iframe video
+        const ytId = getYouTubeId(CFG.video);
+        if (ytId) {
+            videoIframe.src = 'https://www.youtube.com/embed/' + ytId + '?enablejsapi=1&autoplay=0&rel=0';
+        } else {
+            console.warn('Link video không hợp lệ:', CFG.video);
+        }
+
+        // Hiển thị UI
+        loadingOverlay.classList.add('hidden');
+        mainContent.classList.remove('hidden');
+
+        // Kích hoạt YT API nếu chưa
+        if (ytId) {
+            loadYouTubeAPI();
+        }
+    }
+
+    // ====== YOUTUBE IFRAME API ======
+    function loadYouTubeAPI() {
+        if (window.YT && window.YT.Player) {
+            ytReady = true;
+            createPlayer();
+            return;
+        }
+        // Đã có script đang tải?
+        if (document.getElementById('yt-api-script')) return;
+        const tag = document.createElement('script');
+        tag.id = 'yt-api-script';
+        tag.src = 'https://www.youtube.com/iframe_api';
+        document.head.appendChild(tag);
+
+        window.onYouTubeIframeAPIReady = function() {
+            ytReady = true;
+            createPlayer();
+        };
+    }
+
+    function createPlayer() {
+        if (!ytReady || player) return;
+        try {
+            player = new YT.Player('videoIframe', {
+                events: { 'onStateChange': onPlayerStateChange }
+            });
+        } catch (e) {
+            console.warn('Không tạo được YT Player:', e);
+        }
+    }
+
+    function onPlayerStateChange(event) {
+        if (event.data === YT.PlayerState.PLAYING || event.data === YT.PlayerState.BUFFERING) {
+            if (!videoPlaying && !step2Completed) {
+                videoPlaying = true;
+                startWatchingTimer();
+            }
+        } else if (event.data === YT.PlayerState.PAUSED || event.data === YT.PlayerState.ENDED) {
+            if (videoPlaying && !step2Completed) {
+                videoPlaying = false;
+                stopWatchingTimer();
+            }
+        }
+    }
+
+    // ====== BƯỚC 1 ======
+    function updateFinalLinkState() {
+        if (step1Completed && step2Completed) {
+            finalLink.style.pointerEvents = 'auto';
+            finalLink.style.opacity = '1';
+            finalLink.onclick = null;
+        } else {
+            finalLink.style.pointerEvents = 'none';
+            finalLink.style.opacity = '0.5';
+            finalLink.onclick = (e) => { e.preventDefault(); return false; };
+        }
+    }
+
+    function enableStep2() {
+        step2Div.style.opacity = '1';
+        step2Div.style.pointerEvents = 'auto';
+    }
+
+    openChannelBtn.addEventListener('click', function() {
+        window.open(CFG.channel, '_blank');
+        if (step1TimerInterval) return;
+
+        openChannelBtn.disabled = true;
+        openChannelBtn.innerHTML = '<span class="spinner"></span> Đang xác minh...';
+        step1TimerContainer.classList.remove('hidden');
+        step1CountdownSpan.textContent = CFG.step1Seconds;
+
+        let remaining = CFG.step1Seconds;
+        step1TimerInterval = setInterval(() => {
+            remaining -= 1;
+            step1CountdownSpan.textContent = remaining;
+            if (remaining <= 0) {
+                clearInterval(step1TimerInterval);
+                step1TimerInterval = null;
+                step1Completed = true;
+                step1CountdownSpan.textContent = '0';
+                step1TimerContainer.classList.add('hidden');
+                step1Status.classList.remove('hidden');
+                step1Status.textContent = '✅ Đã xác minh kênh YouTube (' + CFG.step1Seconds + 's)';
+                step1Status.className = 'status-message success';
+                openChannelBtn.disabled = false;
+                openChannelBtn.innerHTML = '✅ Đã xác minh';
+                openChannelBtn.style.background = '#2c6e4f';
+                enableStep2();
+                updateFinalLinkState();
+            }
+        }, 1000);
+    });
+
+    // ====== BƯỚC 2 ======
+    function startWatchingTimer() {
+        if (step2Completed || step2TimerInterval) return;
+        step2TimerContainer.classList.remove('hidden');
+        step2Status.classList.add('hidden');
+        step2StartTime = Date.now() - (step2WatchedSeconds * 1000);
+
+        step2TimerInterval = setInterval(() => {
+            if (!videoPlaying) return;
+            const elapsed = Math.floor((Date.now() - step2StartTime) / 1000);
+            step2WatchedSeconds = Math.min(elapsed, CFG.step2Seconds);
+            step2CountdownSpan.textContent = step2WatchedSeconds;
+            if (step2WatchedSeconds >= CFG.step2Seconds) {
+                clearInterval(step2TimerInterval);
+                step2TimerInterval = null;
+                step2Completed = true;
+                step2TimerContainer.classList.add('hidden');
+                step2Status.classList.remove('hidden');
+                step2Status.textContent = '✅ Đã xem đủ ' + CFG.step2Seconds + ' giây! Bạn có thể mở khóa liên kết.';
+                step2Status.className = 'status-message success';
+                if (player && player.pauseVideo) {
+                    try { player.pauseVideo(); } catch (e) {}
+                }
+                updateFinalLinkState();
+            }
+        }, 200);
+    }
+
+    function stopWatchingTimer() {
+        if (step2TimerInterval) {
+            clearInterval(step2TimerInterval);
+            step2TimerInterval = null;
+        }
+        if (!step2Completed) {
+            step2Status.classList.remove('hidden');
+            step2Status.textContent = '⏸️ Video đã dừng. Hãy tiếp tục xem để đủ ' + CFG.step2Seconds + ' giây.';
+            step2Status.className = 'status-message warning';
+        }
+    }
+
+    // ====== KHỞI TẠO ======
+    updateFinalLinkState();
+    loadConfig();
+})();
+</script>
+</body>
+</html>
