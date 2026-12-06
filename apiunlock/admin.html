@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin · Cấu hình xác minh</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            font-family: system-ui, 'Segoe UI', Roboto, sans-serif;
+        }
+        body {
+            background: linear-gradient(145deg, #f8f9ff 0%, #eef1fa 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 24px 16px;
+        }
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(8px);
+            width: 100%;
+            max-width: 680px;
+            border-radius: 28px;
+            box-shadow: 0 20px 40px -12px rgba(0, 20, 50, 0.25), 0 8px 24px -8px rgba(0, 0, 0, 0.1);
+            padding: 28px 24px 32px;
+            border: 1px solid rgba(255, 255, 255, 0.7);
+        }
+        h1 {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: #0b1e3a;
+            margin-bottom: 4px;
+        }
+        .subhead {
+            color: #4a5b7a;
+            margin-bottom: 24px;
+            font-size: 0.95rem;
+            border-bottom: 1px solid #dfe5f0;
+            padding-bottom: 16px;
+        }
+        .field {
+            margin-bottom: 22px;
+        }
+        label {
+            display: block;
+            font-weight: 600;
+            color: #1a3a6e;
+            margin-bottom: 8px;
+            font-size: 0.95rem;
+        }
+        .hint {
+            font-size: 0.82rem;
+            color: #63748f;
+            margin-top: 6px;
+            line-height: 1.4;
+        }
+        input[type="text"],
+        input[type="url"] {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1.5px solid #d9e0ed;
+            border-radius: 14px;
+            font-size: 0.95rem;
+            background: #fafbff;
+            color: #0b1e3a;
+            transition: 0.2s;
+            outline: none;
+        }
+        input:focus {
+            border-color: #1a3a6e;
+            box-shadow: 0 0 0 4px #1a3a6e18;
+            background: #fff;
+        }
+        .btn {
+            background: #1a3a6e;
+            border: none;
+            color: white;
+            padding: 14px 22px;
+            font-weight: 600;
+            font-size: 1rem;
+            border-radius: 60px;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            cursor: pointer;
+            transition: all 0.2s;
+            box-shadow: 0 8px 18px -6px #1a3a6e80;
+            letter-spacing: 0.2px;
+            margin-top: 8px;
+        }
+        .btn:hover {
+            background: #102c54;
+            transform: translateY(-2px);
+            box-shadow: 0 14px 22px -8px #102c54b0;
+        }
+        .btn.secondary {
+            background: #eef1fa;
+            color: #1a3a6e;
+            box-shadow: none;
+            margin-top: 12px;
+            font-size: 0.9rem;
+            padding: 10px 18px;
+        }
+        .btn.secondary:hover {
+            background: #dfe5f0;
+            transform: none;
+            box-shadow: none;
+        }
+        .btn.danger {
+            background: #d43f2b;
+            box-shadow: 0 8px 18px -6px #d43f2b80;
+            margin-top: 12px;
+            font-size: 0.9rem;
+            padding: 10px 18px;
+        }
+        .btn.danger:hover {
+            background: #b32e1c;
+        }
+        .status {
+            padding: 12px 16px;
+            border-radius: 14px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            margin-top: 18px;
+            display: none;
+        }
+        .status.success {
+            display: block;
+            background: #d5f0e3;
+            color: #0b5e3c;
+        }
+        .status.error {
+            display: block;
+            background: #fde0dc;
+            color: #a02c1a;
+        }
+        .status.info {
+            display: block;
+            background: #e3eaf6;
+            color: #1a3a6e;
+        }
+        .preview {
+            background: #f5f7fc;
+            border: 1px dashed #c9d3e6;
+            border-radius: 14px;
+            padding: 14px 16px;
+            font-size: 0.85rem;
+            color: #2e3f5e;
+            margin-top: 18px;
+            word-break: break-all;
+            line-height: 1.6;
+        }
+        .preview strong {
+            color: #1a3a6e;
+        }
+        .row-btns {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .row-btns .btn {
+            flex: 1;
+            min-width: 140px;
+        }
+        .version {
+            text-align: center;
+            font-size: 0.75rem;
+            color: #9aabc4;
+            margin-top: 24px;
+        }
+    </style>
+</head>
+<body>
+<div class="card">
+    <h1>⚙️ Admin · Cấu hình xác minh</h1>
+    <div class="subhead">Cập nhật 3 liên kết cho trang xác minh 2 bước</div>
+
+    <div class="field">
+        <label for="channelLink">🔗 Link kênh YouTube (bước 1)</label>
+        <input type="url" id="channelLink" placeholder="https://www.youtube.com/channel/...?sub_confirmation=1">
+        <div class="hint">Link mở khi người dùng bấm "Mở kênh YouTube". Nên kèm <code>?sub_confirmation=1</code>.</div>
+    </div>
+
+    <div class="field">
+        <label for="videoLink">🎬 Link video YouTube (bước 2)</label>
+        <input type="url" id="videoLink" placeholder="https://www.youtube.com/watch?v=... hoặc https://youtu.be/...">
+        <div class="hint">Hệ thống sẽ tự chuyển thành link nhúng iframe. Ví dụ: <code>https://www.youtube.com/watch?v=mlk6l-vpkh0</code></div>
+    </div>
+
+    <div class="field">
+        <label for="finalLink">🔓 Link cuối (mở khóa)</label>
+        <input type="url" id="finalLink" placeholder="https://bbmkts.com/note/1171">
+        <div class="hint">Link mở khi hoàn thành cả 2 bước.</div>
+    </div>
+
+    <button class="btn" id="saveBtn">💾 Lưu cấu hình</button>
+    <button class="btn secondary" id="loadBtn">🔄 Tải cấu hình hiện tại</button>
+    <button class="btn danger" id="resetBtn">🗑️ Xóa cấu hình (về mặc định)</button>
+
+    <div id="statusMsg" class="status"></div>
+
+    <div class="preview" id="previewBox">
+        <strong>Xem trước cấu hình:</strong><br>
+        <span id="previewChannel">Kênh: (chưa có)</span><br>
+        <span id="previewVideo">Video: (chưa có)</span><br>
+        <span id="previewFinal">Link cuối: (chưa có)</span>
+    </div>
+
+    <div class="version">Admin panel · Dữ liệu lưu trong localStorage của trình duyệt này</div>
+</div>
+
+<script>
+    (function() {
+        // ====== CẤU HÌNH MẶC ĐỊNH (fallback) ======
+        const DEFAULTS = {
+            channel: 'https://www.youtube.com/channel/UCfbiuz1qKFm8a2XgwZ1wZUQ?sub_confirmation=1',
+            video: 'https://www.youtube.com/watch?v=mlk6l-vpkh0',
+            final: 'https://bbmkts.com/note/1171'
+        };
+
+        const STORAGE_KEY = 'verify_config_v1';
+
+        // ====== DOM ======
+        const channelInput = document.getElementById('channelLink');
+        const videoInput = document.getElementById('videoLink');
+        const finalInput = document.getElementById('finalLink');
+        const saveBtn = document.getElementById('saveBtn');
+        const loadBtn = document.getElementById('loadBtn');
+        const resetBtn = document.getElementById('resetBtn');
+        const statusMsg = document.getElementById('statusMsg');
+        const previewChannel = document.getElementById('previewChannel');
+        const previewVideo = document.getElementById('previewVideo');
+        const previewFinal = document.getElementById('previewFinal');
+
+        // ====== HÀM TIỆN ÍCH ======
+        function showStatus(text, type = 'info') {
+            statusMsg.textContent = text;
+            statusMsg.className = 'status ' + type;
+            // Tự ẩn sau 4s
+            clearTimeout(showStatus._t);
+            showStatus._t = setTimeout(() => {
+                statusMsg.className = 'status';
+            }, 4000);
+        }
+
+        // Chuẩn hoá link video YouTube -> embed id
+        function getYouTubeId(url) {
+            if (!url) return null;
+            url = url.trim();
+            // Đã là embed
+            const embedMatch = url.match(/(?:embed\/)([a-zA-Z0-9_-]{11})/);
+            if (embedMatch) return embedMatch[1];
+            // watch?v=
+            const watchMatch = url.match(/[?&]v=([a-zA-Z0-9_-]{11})/);
+            if (watchMatch) return watchMatch[1];
+            // youtu.be/
+            const shortMatch = url.match(/youtu\.be\/([a-zA-Z0-9_-]{11})/);
+            if (shortMatch) return shortMatch[1];
+            // shorts/
+            const shortsMatch = url.match(/shorts\/([a-zA-Z0-9_-]{11})/);
+            if (shortsMatch) return shortsMatch[1];
+            // live/
+            const liveMatch = url.match(/live\/([a-zA-Z0-9_-]{11})/);
+            if (liveMatch) return liveMatch[1];
+            // Có thể là ID thuần
+            if (/^[a-zA-Z0-9_-]{11}$/.test(url)) return url;
+            return null;
+        }
+
+        // Cập nhật preview
+        function updatePreview(config) {
+            previewChannel.textContent = 'Kênh: ' + (config.channel || '(chưa có)');
+            previewVideo.textContent = 'Video: ' + (config.video || '(chưa có)');
+            const vid = getYouTubeId(config.video);
+            if (vid) {
+                previewVideo.textContent += ' → embed: ' + vid;
+            }
+            previewFinal.textContent = 'Link cuối: ' + (config.final || '(chưa có)');
+        }
+
+        // Tải cấu hình từ localStorage (hoặc mặc định)
+        function loadConfig() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    return {
+                        channel: parsed.channel || DEFAULTS.channel,
+                        video: parsed.video || DEFAULTS.video,
+                        final: parsed.final || DEFAULTS.final
+                    };
+                }
+            } catch (e) {
+                console.warn('Lỗi đọc cấu hình:', e);
+            }
+            return { ...DEFAULTS };
+        }
+
+        // Điền vào input
+        function fillInputs(config) {
+            channelInput.value = config.channel || '';
+            videoInput.value = config.video || '';
+            finalInput.value = config.final || '';
+            updatePreview(config);
+        }
+
+        // Lưu cấu hình
+        function saveConfig() {
+            const channel = channelInput.value.trim();
+            const video = videoInput.value.trim();
+            const final = finalInput.value.trim();
+
+            // Validate cơ bản
+            if (!channel) {
+                showStatus('⚠️ Vui lòng nhập link kênh YouTube.', 'error');
+                return;
+            }
+            if (!video) {
+                showStatus('⚠️ Vui lòng nhập link video YouTube.', 'error');
+                return;
+            }
+            if (!final) {
+                showStatus('⚠️ Vui lòng nhập link cuối.', 'error');
+                return;
+            }
+            if (!getYouTubeId(video)) {
+                showStatus('⚠️ Link video YouTube không hợp lệ. Kiểm tra lại.', 'error');
+                return;
+            }
+            if (!channel.startsWith('http')) {
+                showStatus('⚠️ Link kênh phải bắt đầu bằng http/https.', 'error');
+                return;
+            }
+            if (!final.startsWith('http')) {
+                showStatus('⚠️ Link cuối phải bắt đầu bằng http/https.', 'error');
+                return;
+            }
+
+            const config = { channel, video, final };
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(config));
+                updatePreview(config);
+                showStatus('✅ Đã lưu cấu hình thành công! Trang xác minh sẽ dùng dữ liệu này.', 'success');
+            } catch (e) {
+                showStatus('❌ Lỗi lưu: ' + e.message, 'error');
+            }
+        }
+
+        // Tải lại cấu hình vào input
+        function reloadConfig() {
+            const config = loadConfig();
+            fillInputs(config);
+            showStatus('🔄 Đã tải cấu hình hiện tại.', 'info');
+        }
+
+        // Reset về mặc định
+        function resetConfig() {
+            if (!confirm('Bạn có chắc muốn xóa cấu hình và quay về mặc định?')) return;
+            try {
+                localStorage.removeItem(STORAGE_KEY);
+                fillInputs(DEFAULTS);
+                showStatus('🗑️ Đã xóa cấu hình. Đang dùng giá trị mặc định.', 'info');
+            } catch (e) {
+                showStatus('❌ Lỗi: ' + e.message, 'error');
+            }
+        }
+
+        // ====== SỰ KIỆN ======
+        saveBtn.addEventListener('click', saveConfig);
+        loadBtn.addEventListener('click', reloadConfig);
+        resetBtn.addEventListener('click', resetConfig);
+
+        // Enter để lưu
+        [channelInput, videoInput, finalInput].forEach(inp => {
+            inp.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    saveConfig();
+                }
+            });
+        });
+
+        // ====== KHỞI TẠO ======
+        const initialConfig = loadConfig();
+        fillInputs(initialConfig);
+
+        // Nếu chưa có gì trong localStorage, lưu mặc định luôn để trang xác minh có dữ liệu
+        if (!localStorage.getItem(STORAGE_KEY)) {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(DEFAULTS));
+            } catch (e) {}
+        }
+
+        // Lắng nghe thay đổi từ tab khác (nếu mở nhiều tab admin)
+        window.addEventListener('storage', (e) => {
+            if (e.key === STORAGE_KEY) {
+                const cfg = loadConfig();
+                fillInputs(cfg);
+                showStatus('🔄 Cấu hình đã được cập nhật từ tab khác.', 'info');
+            }
+        });
+    })();
+</script>
+</body>
+</html>
