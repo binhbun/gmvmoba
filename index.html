@@ -32,7 +32,6 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-lua.min.js"></script>
 
-    <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-92DEY4LH2M"></script>
     <script>
         window.dataLayer = window.dataLayer || [];
@@ -45,7 +44,6 @@
     </script>
 
     <style>
-        /* ============ TOKENS ============ */
         :root {
             --ink: #07181b;
             --panel: #0f2a2e;
@@ -59,7 +57,6 @@
             --radius: 18px;
         }
 
-        /* ============ NỀN + CHỮ ============ */
         html { color-scheme: dark; }
         body, body.bg-gray-50 {
             margin: 0;
@@ -82,9 +79,7 @@
             box-shadow: none !important;
             border-radius: 0 !important;
         }
-
-        /* ============ HỒ SƠ (AVATAR + H1 + MẠNG XÃ HỘI) ============ */
-        .profile { max-width: 460px; padding: 8px 0 28px; text-align: center; margin: 0 auto; }
+        .profile { max-width: 460px; text-align: center; margin: 0 auto; }
         .avatar {
             width: 132px; height: 132px; border-radius: 50%; object-fit: cover;
             display: block; margin: 0 auto 18px;
@@ -125,7 +120,6 @@
             outline: 2px solid var(--sky-lt); outline-offset: 3px;
         }
 
-        /* ============ KHUNG NỘI DUNG TẢI TỪ TRANG KHÁC ============ */
         #note-content {
             background: transparent !important;
             border: 0 !important;
@@ -136,7 +130,6 @@
         }
         #content { display: block; }
 
-        /* Dòng "Tham gia Discord để cập nhật" */
         #content > .app-info {
             background: var(--panel);
             border: 1px dashed var(--line);
@@ -159,7 +152,6 @@
         }
         #content a.btn img { height: 16px !important; width: 16px !important; }
 
-        /* Tiêu đề nhóm: IPHONE - IOS / ANDROID - APK */
         #content h2 {
             font-family: inherit !important;
             font-size: 15px !important;
@@ -179,15 +171,30 @@
 
         /* Thẻ app */
         #content .app-card {
-            background: var(--panel);
-            border: 1px solid var(--line);
+            --neon-a: #2f00ff;   /* tím neon */
+            --neon-b: #eeff00;   /* đỏ neon */
+            border: 2px solid transparent;
             border-radius: var(--radius) !important;
-            padding: 12px 14px !important;
-            margin-bottom: 10px !important;
+            background:
+                linear-gradient(var(--panel), var(--panel)) padding-box,
+                linear-gradient(120deg, var(--neon-a), var(--neon-b)) border-box;
+            box-shadow:
+                0 0 6px rgba(177, 77, 255, .55),
+                0 0 16px rgba(255, 45, 111, .30);
+            padding: 11px 13px !important;
+            margin-bottom: 14px !important;
             gap: 12px;
-            transition: border-color .15s ease, background .15s ease;
+            transition: box-shadow .2s ease, transform .15s ease;
         }
-        #content .app-card:hover { border-color: var(--green); background: var(--panel-hi); }
+        #content .app-card:hover {
+            background:
+                linear-gradient(var(--panel-hi), var(--panel-hi)) padding-box,
+                linear-gradient(120deg, var(--neon-a), var(--neon-b)) border-box;
+            box-shadow:
+                0 0 10px rgba(177, 77, 255, .85),
+                0 0 26px rgba(255, 45, 111, .55);
+            transform: translateY(-1px);
+        }
         #content .app-card:empty, #content .app-card:has(> .button-group1:only-child) { display: none; }
 
         #content .app-icon {
@@ -206,7 +213,6 @@
             color: #ffd166 !important; font-size: 12px !important; letter-spacing: .04em; font-family: inherit !important;
         }
 
-        /* Nút Get App / Get Key */
         #content .button-group, #content .button-group1 {
             display: flex !important; flex-direction: column !important; gap: 6px !important; margin-left: auto !important;
         }
@@ -229,7 +235,6 @@
         }
         #content .get-btn:hover { transform: translateY(-1px); filter: brightness(1.12); }
 
-        /* Giữ nút gọn, không tràn (ghi đè rule cũ của trang) */
         #ios-section a, #ios-section button, #android-section a, #android-section button {
             display: block; white-space: nowrap; min-width: 92px; padding: 8px 12px; line-height: 1.2;
         }
@@ -242,7 +247,6 @@
             button { width: auto; }
         }
 
-        /* ============ THÔNG BÁO ============ */
         .notification {
             position: fixed; top: 20px; right: 20px; z-index: 9999999999999;
             padding: 12px 16px; border-radius: 12px; font-size: 14px; color: #fff;
@@ -251,7 +255,6 @@
         .notification.success { background: #1f9d55; }
         .notification.error { background: #d64545; }
 
-        /* ============ MODAL (dùng bởi nội dung GitHub) ============ */
         .modal-overlay { position: fixed; inset: 0; background: rgba(0, 0, 0, .7); display: flex; align-items: center; justify-content: center; z-index: 999; padding: 10px; box-sizing: border-box; }
         .modal-box { background: var(--panel); color: var(--text); border: 1px solid var(--line); border-radius: 16px; width: 100%; max-width: 400px; max-height: 90vh; display: flex; flex-direction: column; overflow: hidden; }
         .modal-header { padding: 15px; font-weight: 700; color: var(--sky); text-align: center; border-bottom: 1px solid var(--line); flex-shrink: 0; }
@@ -265,10 +268,8 @@
         @keyframes slideDown { from { transform: translateY(-20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
         @keyframes fadeOut { from { opacity: 1; } to { opacity: 0; } }
 
-        /* ============ HIỆU ỨNG RƠI: HOA ĐÀO, HOA MAI, TUYẾT ============ */
         #fall { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 50; }
 
-        /* Một lần hiện ra khi tải trang */
         @media (prefers-reduced-motion: no-preference) {
             .profile { animation: rise .5s ease both; }
             @keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
@@ -304,7 +305,7 @@
                 </a>
             </nav>
 
-            <p class="bio">Chúc bạn chơi game vui vẻ</p>
+            <p class="bio">Đừng quên tham gia nhóm Discord để cập nhật các thông tin update app, game mới nhất nhé.<br> Chúc bạn chơi game vui vẻ.</p>
         </div>
 
         <div id="note-content">
@@ -434,7 +435,6 @@ function copyLink(link) {
     window.onload = loadGitHubContent;
 </script>
 <script>
-/* Hoa đào + hoa mai + tuyết rơi (tự tắt nếu thiết bị bật "giảm chuyển động") */
 (function () {
     if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     var cv = document.getElementById('fall'), ctx = cv.getContext('2d');
@@ -462,14 +462,14 @@ function copyLink(link) {
         };
     }
 
-    function petal(s, fill) {            // cánh hoa đào: hình giọt nước
+    function petal(s, fill) {           
         ctx.fillStyle = fill; ctx.beginPath();
         ctx.moveTo(0, -s);
         ctx.bezierCurveTo(s * 0.9, -s * 0.5, s * 0.7, s * 0.8, 0, s);
         ctx.bezierCurveTo(-s * 0.7, s * 0.8, -s * 0.9, -s * 0.5, 0, -s);
         ctx.fill();
     }
-    function mai(s) {                    // hoa mai: 5 cánh tròn + nhụy
+    function mai(s) {                   
         ctx.fillStyle = '#ffd23f';
         for (var i = 0; i < 5; i++) {
             ctx.save(); ctx.rotate(i * 1.2566);
@@ -502,5 +502,6 @@ function copyLink(link) {
     resize(); frame();
 })();
 </script>
+
 </body>
 </html>
